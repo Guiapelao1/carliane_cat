@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Convite Especial 💖</title>
+<style>
+  body {
+    background-color: lightpink;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  h1, h2 {
+    color: darkred;
+  }
+
+  .motivo-btn {
+    display: inline-block;
+    margin: 15px;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: lightblue;
+    border: 2px solid darkred;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    width: 180px;
+    height: 80px;
+  }
+
+  .final-btn {
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px 30px;
+    margin: 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.05s;
+    position: absolute;
+  }
+
+  #sim {
+    background-color: lightgreen;
+    color: darkgreen;
+  }
+
+  #nao {
+    background-color: lightcoral;
+    color: darkred;
+  }
+
+  #final-message {
+    margin-top: 30px;
+    font-size: 22px;
+    color: purple;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Convite Especial 💖</h1>
+<div id="motivos-container"></div>
+
+<div id="final-container" style="display:none; position: relative; height: 300px;">
+  <div id="final-message">E então... Quer sair comigo?</div>
+  <button id="sim" class="final-btn">SIM! 😊</button>
+  <button id="nao" class="final-btn">Não 😢</button>
+</div>
+
+<script>
+  const motivos = [
+    "Vou te fazer rir o tempo todo",
+    "Não traio",
+    "Porque eu sei cozinhar 🍳",
+    "Sou romantico",
+    "Escrevi mais de 200 linhas pra isso aqui funcionar",
+    "Vou te dar as flores que vc quer",
+    "Sou bem inteligentinho",
+    "Porque vou te surpreender sempre"
+  ];
+
+  const container = document.getElementById('motivos-container');
+  const simBtn = document.getElementById('sim');
+  const naoBtn = document.getElementById('nao');
+  const finalContainer = document.getElementById('final-container');
+
+  const textosFugitivos = ["PQ eu não?", "Sai fora!", "Fuja! 💨", "Não me pega 😂", "Corre! 🚀", "Tchau! 👋"];
+
+  let fugaAtivada = false; // ativa fuga do NÃO só na tela final
+
+  // Cria os botões de motivo
+  motivos.forEach((texto, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'motivo-btn';
+    btn.textContent = `🎈 Motivo ${i+1} 🎈`;
+    btn.onclick = () => {
+      btn.textContent = `${i+1}. ${texto}`;
+      btn.style.backgroundColor = 'gold';
+      btn.style.pointerEvents = 'none';
+
+      // Quando todos os motivos forem revelados
+      if (document.querySelectorAll('.motivo-btn[style*="pointer-events: none"]').length === motivos.length) {
+        // Aguarda 3 segundos para ler o último motivo
+        setTimeout(() => {
+          container.style.display = 'none';
+          finalContainer.style.display = 'block';
+          posicionarBotoesFinal();
+          fugaAtivada = true;
+        }, 3000);
+      }
+    };
+    container.appendChild(btn);
+  });
+
+  simBtn.onclick = () => {
+    alert("Quem ganha mais é vc\n\nPresentinho de Deus ao seu dispor 💌");
+  };
+
+  function posicionarBotoesFinal() {
+    simBtn.style.left = '50px';
+    simBtn.style.top = '100px';
+    naoBtn.style.left = '250px';
+    naoBtn.style.top = '100px';
+  }
+
+  // Botão NÃO fugindo loucamente
+  document.addEventListener('mousemove', (e) => {
+    if (!fugaAtivada) return;
+
+    const naoRect = naoBtn.getBoundingClientRect();
+    const mx = e.clientX;
+    const my = e.clientY;
+    const cx = naoRect.left + naoRect.width / 2;
+    const cy = naoRect.top + naoRect.height / 2;
+    const distancia = Math.hypot(mx - cx, my - cy);
+
+    if (distancia < 200) { // mais distância de fuga
+      const containerRect = finalContainer.getBoundingClientRect();
+      let newX, newY;
+      do {
+        newX = Math.random() * (containerRect.width - naoRect.width);
+        newY = Math.random() * (containerRect.height - naoRect.height);
+      } while (
+        newX < simBtn.offsetLeft + simBtn.offsetWidth + 30 &&
+        newX + naoRect.width > simBtn.offsetLeft - 30 &&
+        newY < simBtn.offsetTop + simBtn.offsetHeight + 30 &&
+        newY + naoRect.height > simBtn.offsetTop - 30
+      );
+
+      naoBtn.style.left = newX + 'px';
+      naoBtn.style.top = newY + 'px';
+      naoBtn.textContent = textosFugitivos[Math.floor(Math.random() * textosFugitivos.length)];
+    }
+  });
+</script>
+</body>
+</html>
